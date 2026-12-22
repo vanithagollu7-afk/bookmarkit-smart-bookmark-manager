@@ -1,0 +1,440 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: http://localhost:8080/index.html
+Subject: BookmarkIt - Smart Manager
+Date: Tue, 22 Dec 2026 07:33:47 GMT
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--otjbKlEVjVuAmtcPwTNPuAoHXZ1vl5Q5xWr0JZqGEP----"
+
+
+------MultipartBoundary--otjbKlEVjVuAmtcPwTNPuAoHXZ1vl5Q5xWr0JZqGEP----
+Content-Type: text/html
+Content-ID: <frame-526BAF85D58C0BF9BB1A6EE525CE21C7@mhtml.blink>
+Content-Transfer-Encoding: binary
+Content-Location: http://localhost:8080/index.html
+
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="cid:css-00129c23-a8e6-4cda-809a-35887a25f7ec@mhtml.blink" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookmarkIt - Smart Manager</title>
+
+
+</head>
+<body class="light">
+<div class="container">
+  <!-- Layout Header / Navigation -->
+  <nav class="navbar">
+    <h2>
+ğŸ”– BookmarkIt
+<span style="font-size:12px;color:var(--text-muted)">
+Smart Manager
+</span>
+</h2>
+    <ul>
+      <li><a href="http://localhost:8080/index.html#dashboard">Dashboard</a></li>
+      <li><a href="http://localhost:8080/index.html#categories">Categories</a></li>
+      <li><a href="http://localhost:8080/index.html#favorites">Favorites</a></li>
+      <li><a href="http://localhost:8080/index.html#stats">Statistics</a></li>
+      <li><a href="http://localhost:8080/index.html#about">About</a></li>
+      
+      <li>
+        <button type="button" class="theme-btn">ğŸŒ“Theme</button> </li>
+    </ul>
+  </nav>
+
+  <h1 class="main-title">Smart Bookmark Manager</h1>
+
+  <!-- Backup & Restore Control Panel -->
+  <div class="backup-toolbar">
+    <label for="importFile">Import Backup:</label>
+    <div class="file-input-wrapper">
+      <input type="file" id="importFile" style="padding: 5px; min-width: 100%;">
+    </div>
+    <button type="button" class="export-btn">ğŸ“¤ Export JSON</button>
+  </div>
+
+  <!-- Bookmark Entry Creation Form -->
+  <form id="bookmarkForm">
+    <input type="text" id="siteName" placeholder="Website Name" required="">
+    <input type="url" id="siteURL" placeholder="https://example.com" required="">
+    
+    <select id="category">
+      <option>Study</option>
+      <option>Social</option>
+      <option>Entertainment</option>
+      <option>Shopping</option>
+      <option>Other</option>
+    </select>
+    <button type="submit">Add Bookmark</button>
+  </form>
+  <!-- Interactive Live Filter Engine Input -->
+  <input type="text" id="searchBox" placeholder="Search saved bookmarks by website name...">
+  
+  <select id="sortBookmarks">
+    <option value="default">Sort By</option>
+    <option value="az">A-Z</option>
+    <option value="za">Z-A</option>
+    <option value="visit">Most Visited</option>
+</select>
+
+  <!-- Dashboard Overview Panels -->
+  <section id="dashboard">
+    <h2>Dashboard</h2>
+    <div class="cards">
+      <div class="card">
+        <h3 id="totalBookmarks">6</h3>
+        <p>Total Bookmarks</p>
+      </div>
+      <div class="card">
+        <h3 id="favoriteCount">2</h3>
+        <p>Favorites Saved</p>
+      </div>
+      <div class="card">
+        <h3 id="categoryCount">4</h3>
+        <p>Categories Active</p>
+      </div>
+    </div>
+    <div class="card">
+   <h3 id="todayAdded">0</h3>
+   <p>Added Today</p>
+  </div>
+  </section>
+
+  <!-- Dynamic Content Feed Lists -->
+  <section>
+    <h2>Recent Bookmarks (Last 5)</h2>
+    <ul id="recentBookmarks"><li>YouTube</li><li>Amazon</li><li>YouTube</li><li>MDN Web Docs</li><li>Stack Overflow</li></ul>
+  </section>
+
+  <section>
+    <h2>All Bookmarks Collection</h2>
+    <ul id="bookmarkList"><li>
+            <div class="bookmark-info">
+                <a href="https://github.com/" target="_blank">
+
+   <img src="https://www.google.com/s2/favicons?domain=https://github.com">
+   â­ GitHub
+</a>
+
+                <span class="category">Social</span>
+
+                <span class="date">
+Added: 02/06/2026 | Visits: 0
+</span>
+
+            <div class="actions">
+           <button>âœï¸</button>
+          <button class="favorite-btn">â­</button>
+    <button class="delete-btn">Delete</button>
+</div>
+            </div></li><li>
+            <div class="bookmark-info">
+                <a href="https://stackoverflow.com/" target="_blank">
+
+   <img src="https://www.google.com/s2/favicons?domain=https://stackoverflow.com">
+   â­ Stack Overflow
+</a>
+
+                <span class="category">Study</span>
+
+                <span class="date">
+Added: 02/06/2026 | Visits: 0
+</span>
+
+            <div class="actions">
+           <button>âœï¸</button>
+          <button class="favorite-btn">â­</button>
+    <button class="delete-btn">Delete</button>
+</div>
+            </div></li><li>
+            <div class="bookmark-info">
+                <a href="https://developer.mozilla.org/" target="_blank">
+
+   <img src="https://www.google.com/s2/favicons?domain=https://developer.mozilla.org">
+   MDN Web Docs
+</a>
+
+                <span class="category">Study</span>
+
+                <span class="date">
+Added: 02/06/2026 | Visits: 0
+</span>
+
+            <div class="actions">
+           <button>âœï¸</button>
+          <button class="favorite-btn">â­</button>
+    <button class="delete-btn">Delete</button>
+</div>
+            </div></li><li>
+            <div class="bookmark-info">
+                <a href="https://youtube.com/" target="_blank">
+
+   <img src="https://www.google.com/s2/favicons?domain=https://youtube.com">
+   YouTube
+</a>
+
+                <span class="category">Entertainment</span>
+
+                <span class="date">
+Added: 02/06/2026 | Visits: 0
+</span>
+
+            <div class="actions">
+           <button>âœï¸</button>
+          <button class="favorite-btn">â­</button>
+    <button class="delete-btn">Delete</button>
+</div>
+            </div></li><li>
+            <div class="bookmark-info">
+                <a href="https://amazon.com/" target="_blank">
+
+   <img src="https://www.google.com/s2/favicons?domain=https://amazon.com">
+   Amazon
+</a>
+
+                <span class="category">Shopping</span>
+
+                <span class="date">
+Added: 02/06/2026 | Visits: 0
+</span>
+
+            <div class="actions">
+           <button>âœï¸</button>
+          <button class="favorite-btn">â­</button>
+    <button class="delete-btn">Delete</button>
+</div>
+            </div></li><li>
+            <div class="bookmark-info">
+                <a href="https://youtube.com/" target="_blank">
+
+   <img src="https://www.google.com/s2/favicons?domain=https://youtube.com">
+   YouTube
+</a>
+
+                <span class="category">Social</span>
+
+                <span class="date">
+Added: 10/06/2026 | Visits: 0
+</span>
+
+            <div class="actions">
+           <button>âœï¸</button>
+          <button class="favorite-btn">â­</button>
+    <button class="delete-btn">Delete</button>
+</div>
+            </div></li></ul>
+  </section>
+
+  <section id="categories">
+    <h2>Available Categories Overview</h2>
+    <div class="cards">
+      <div class="card">ğŸ“š Study</div>
+      <div class="card">ğŸŒ Social</div>
+      <div class="card">ğŸ¬ Entertainment</div>
+      <div class="card">ğŸ›’ Shopping</div>
+      <div class="card">âš™ï¸ Other</div>
+    </div>
+  </section>
+
+  <section id="favorites">
+    <h2>Your Favorite Links</h2>
+    <ul id="favoriteList">
+    <li>
+        <a href="https://github.com/" target="_blank">GitHub</a>
+    </li>
+    <li>
+        <a href="https://stackoverflow.com/" target="_blank">Stack Overflow</a>
+    </li></ul>
+  </section>
+
+  <section id="stats">
+  <h2>System Statistics</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3 id="statTotal">6</h3>
+      <p>Grand Total</p>
+    </div>
+
+    <div class="card">
+      <h3 id="statFav">2</h3>
+      <p>Starred Count</p>
+    </div>
+  </div>
+</section>
+
+  <section id="about">
+    <h2>About BookmarkIt</h2>
+    <p>BookmarkIt is a smart local browser-based bookmark manager that lets you save, track, structure, search, and backup your favorite digital resources safely without external accounts.</p>
+  </section>
+
+  <footer>
+    <p>ğŸ”– BookmarkIt App Â© 2026</p>
+  </footer>
+</div>
+
+
+
+
+</body></html>
+------MultipartBoundary--otjbKlEVjVuAmtcPwTNPuAoHXZ1vl5Q5xWr0JZqGEP----
+Content-Type: image/png
+Content-Transfer-Encoding: binary
+Content-Location: https://www.google.com/s2/favicons?domain=https://amazon.com
+
+‰PNG
+
+   IHDR         óÿa   ©IDAT8Í‘Á‚0÷§™HP´ ÁU¸RD¤m@lÂH5ñTf$î%“üìË›‰ ¸’P	ë°@+†Nòa¥øN!®äğòG!$*BàG:[oèòzt¦ÕÙ¾±ÉàÖûWâÆa^Ãv§f—u
+ÃÅï†~!`¤Ó×³c3Js–øo´¾U@Ğ*1t@ØÄ…º;¨Y.¥úrÀ    IEND®B`‚
+------MultipartBoundary--otjbKlEVjVuAmtcPwTNPuAoHXZ1vl5Q5xWr0JZqGEP----
+Content-Type: image/png
+Content-Transfer-Encoding: binary
+Content-Location: https://www.google.com/s2/favicons?domain=https://youtube.com
+
+‰PNG
+
+   IHDR         (-S   <PLTEGpLÿ 3ÿ 3ÿ 3ÿ 3ÿ 3ÿ 3ÿ 3ÿ 3ÿ 3ÿ 3ÿ 3ÿ 3ÿ 2ÿ ÿ"Jÿ¸ÂÿÿÿÿªµÿÜã¡E‹%   tRNS ºâàE5€dyö¸’ş¹   TIDAT•Á€ C‹ ôÿÿÕ¸pwĞ^º¼d[|«x"æ™‰|Â>)ÀÍÀaQ¯2ÀŠt›´s 59zoUGÌŠ9úz»Ù`ÈÏèùG×6²Âg    IEND®B`‚
+------MultipartBoundary--otjbKlEVjVuAmtcPwTNPuAoHXZ1vl5Q5xWr0JZqGEP----
+Content-Type: image/png
+Content-Transfer-Encoding: binary
+Content-Location: https://www.google.com/s2/favicons?domain=https://developer.mozilla.org
+
+‰PNG
+
+   IHDR         (-S   iPLTE    ÿÿÿffh  ÜÜİiik²²³¿¾À€€‚  uux‰‰‹MLO99<ÊÊË+*/ååæš™›ÔÔÔ¸¸¹337YY\ŞŞßÎÍÎ••–ø÷ø! &CBFìììYm¨   ~IDAT•ÎÛÂ PÖ År	ÔJ­µŞşÿ#ËLß÷-g&É
+ñ_k!˜uæÏU@£Á…ºÓ¡,„ÔLãU€fƒºt³„
+~!ØèîĞÏ°n}|á)3Ğ«‚~`×ö·zÊK·xJ1­òaö¹O«ş3À‚_æˆ/    IEND®B`‚
+------MultipartBoundary--otjbKlEVjVuAmtcPwTNPuAoHXZ1vl5Q5xWr0JZqGEP----
+Content-Type: image/png
+Content-Transfer-Encoding: binary
+Content-Location: https://www.google.com/s2/favicons?domain=https://stackoverflow.com
+
+‰PNG
+
+   IHDR         (-S   -PLTEÿ^  <$ãVt5ñZ.!ÕR«EX-=¹J	ÇNBf0½»O•   MIDAT•AÀ M@mûÿç:ãÁJ{qKÈ@J§äúN‰¢–`.J47 æÕ˜DA×hå±F¾İĞÂ]ËÖ‰É6×ÉéS?ò,áú’    IEND®B`‚
+------MultipartBoundary--otjbKlEVjVuAmtcPwTNPuAoHXZ1vl5Q5xWr0JZqGEP----
+Content-Type: image/png
+Content-Transfer-Encoding: binary
+Content-Location: https://www.google.com/s2/favicons?domain=https://github.com
+
+‰PNG
+
+   IHDR         (-S   fPLTEÿÿÿ   #(-$).—˜š   +05 †‰‹!ôõõ$*êêëBFJ—™šX\_  `dg}€ƒÎÏĞOSW’ììì„†ˆ ¡¢SWZ049 	ÓÔÕ6;?psußßà@N=(   ŸIDAT•ENÛƒ kËUÀ»xÛœğÿ?9PÙòĞä¤IjŞ(Õ´+<¨PP‚Áåæ]¯#bNË!ó±ï&³A?²J÷h’Ó^^.pMÃl%lb‡†¤-‚•îŠføèùRàİñ)üs8ÜÌê	±§mªİ†GéXª…ëà³‰é*;ı9Å¼‘éî¾ˆ—€cIüz¼Îó¨ô•«B    IEND®B`‚
+------MultipartBoundary--otjbKlEVjVuAmtcPwTNPuAoHXZ1vl5Q5xWr0JZqGEP----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: cid:css-00129c23-a8e6-4cda-809a-35887a25f7ec@mhtml.blink
+
+@charset "utf-8";
+
+html { scroll-behavior: smooth; }
+
+:root { --bg-main: #0f172a; --bg-card: #1e293b; --text-main: #ffffff; --text-muted: #94a3b8; --border-color: #334155; --link-color: #60a5fa; }
+
+body.light { --bg-main: #f1f5f9; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border-color: #cbd5e1; --link-color: #2563eb; }
+
+* { margin: 0px; padding: 0px; box-sizing: border-box; font-family: Arial, sans-serif; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+
+body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; padding: 30px; }
+
+.container { max-width: 1100px; margin: auto; }
+
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px; margin-bottom: 30px; background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border-color); overflow-x: auto; white-space: nowrap; }
+
+.navbar h2 { font-size: 20px; }
+
+.navbar ul { display: flex; gap: 15px; list-style: none; align-items: center; }
+
+.navbar a { color: var(--text-main); text-decoration: none; font-size: 14px; }
+
+.navbar li { background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px; margin: 0px; }
+
+.navbar a:hover { text-decoration: underline; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 15px 0px 25px; }
+
+.card { background: var(--bg-card); padding: 20px; border-radius: 10px; text-align: center; border: 1px solid var(--border-color); }
+
+.card h3 { font-size: 24px; margin-bottom: 5px; }
+
+.card p { color: var(--text-muted); font-size: 14px; }
+
+section { margin-top: 35px; background: var(--bg-card); padding: 20px; border-radius: 10px; border: 1px solid var(--border-color); }
+
+section h2 { margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+
+h1.main-title { text-align: center; margin-bottom: 25px; }
+
+form { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+
+input, select { flex: 1 1 0%; min-width: 150px; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-card); color: var(--text-main); font-size: 14px; }
+
+input:focus, select:focus { outline: 2px solid rgb(59, 130, 246); }
+
+#searchBox { width: 100%; margin-bottom: 25px; }
+
+.backup-toolbar { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; background: var(--bg-card); padding: 15px; border-radius: 10px; margin-bottom: 25px; border: 1px solid var(--border-color); }
+
+.backup-toolbar label { font-size: 14px; font-weight: bold; color: var(--text-muted); }
+
+.file-input-wrapper { flex: 1 1 0%; min-width: 200px; }
+
+button { padding: 12px 20px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 8px; background: rgb(59, 130, 246); color: white; cursor: pointer; font-weight: bold; font-size: 14px; }
+
+button:hover { background: rgb(37, 99, 235); }
+
+.theme-btn { background: rgb(100, 116, 139); padding: 8px 14px; }
+
+.theme-btn:hover { background: rgb(71, 85, 105); }
+
+.export-btn { background: rgb(16, 185, 129); }
+
+.export-btn:hover { background: rgb(5, 150, 105); }
+
+ul { list-style: none; }
+
+li { padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border-color); background: var(--bg-main); }
+
+li:last-child { margin-bottom: 0px; }
+
+.bookmark-info { display: flex; flex-direction: column; gap: 6px; }
+
+.bookmark-info a { color: var(--link-color); font-size: 16px; text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+
+.bookmark-info a:hover { text-decoration: underline; }
+
+.bookmark-info img { width: 16px; height: 16px; }
+
+.category { color: rgb(251, 191, 36); font-size: 13px; font-weight: bold; }
+
+.date { color: var(--text-muted); font-size: 11px; }
+
+.actions { display: flex; gap: 8px; }
+
+.favorite-btn { background: rgb(245, 158, 11); }
+
+.favorite-btn:hover { background: rgb(217, 119, 6); }
+
+.delete-btn { background: rgb(239, 68, 68); }
+
+.delete-btn:hover { background: rgb(220, 38, 38); }
+
+.placeholder-text { text-align: center; color: var(--text-muted); font-style: italic; width: 100%; padding: 10px 0px; }
+
+footer { margin-top: 50px; text-align: center; padding: 20px; color: var(--text-muted); border-top: 1px solid var(--border-color); font-size: 14px; }
+
+.bookmark-card { background-color: rgb(30, 41, 59); border: 1px solid rgb(51, 65, 85); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+
+#categoryChart { margin-top: 20px; background: var(--bg-main); border-radius: 10px; padding: 10px; }
+
+#sortBookmarks { width: 100%; margin-bottom: 20px; }
+
+.actions button { min-width: 40px; }
+
+#sortBookmarks { width: 100%; margin-bottom: 20px; }
+
+#favoriteList a { color: var(--text-main); text-decoration: none; }
+
+#favoriteList a:hover { text-decoration: underline; }
+------MultipartBoundary--otjbKlEVjVuAmtcPwTNPuAoHXZ1vl5Q5xWr0JZqGEP------
