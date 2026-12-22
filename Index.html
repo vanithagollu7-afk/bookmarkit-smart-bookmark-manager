@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookmarkIt - Smart Manager</title>
+
+<style>
+    
+  /* CSS Variables for smooth dark/light theme transitions */
+  html{
+  scroll-behavior:smooth;
+}
+  :root {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --link-color: #60a5fa;
+  }
+
+  body.light {
+    --bg-main: #f1f5f9;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+    --link-color: #2563eb;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  body {
+    background: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 30px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  /* Navigation Bar styling */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 30px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .navbar h2 {
+    font-size: 20px;
+  }
+
+  .navbar ul {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .navbar a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 14px;
+  }
+.navbar li{
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+  .navbar a:hover {
+    text-decoration: underline;
+  }
+
+  /* Component Layout Grid */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 15px 0 25px 0;
+  }
+
+  .card {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+  }
+
+  .card h3 {
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+
+  .card p {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  section {
+    margin-top: 35px;
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+  }
+
+  section h2 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+  }
+
+  h1.main-title {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  /* Form and Fields design */
+  form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  input, select {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-size: 14px;
+  }
+
+  input:focus, select:focus {
+    outline: 2px solid #3b82f6;
+  }
+
+  #searchBox {
+    width: 100%;
+    margin-bottom: 25px;
+  }
+
+  /* Toolbar component for Backup actions */
+  .backup-toolbar {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: var(--bg-card);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border-color);
+  }
+
+  .backup-toolbar label {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-muted);
+  }
+
+  .file-input-wrapper {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* Core Buttons styling */
+  button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  button:hover {
+    background: #2563eb;
+  }
+
+  .theme-btn {
+    background: #64748b;
+    padding: 8px 14px;
+  }
+  .theme-btn:hover {
+    background: #475569;
+  }
+
+  .export-btn {
+    background: #10b981;
+  }
+  .export-btn:hover {
+    background: #059669;
+  }
+
+  /* Interactive Data Lists styles */
+  ul {
+    list-style: none;
+  }
+
+  li {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    background: var(--bg-main);
+}
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  .bookmark-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bookmark-info a {
+    color: var(--link-color);
+    font-size: 16px;
+    text-decoration: none;
+    font-weight: bold;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .bookmark-info a:hover {
+    text-decoration: underline;
+  }
+    .bookmark-info img{
+    width:16px;
+    height:16px;
+}
+  .category {
+    color: #fbbf24;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .date {
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .favorite-btn {
+    background: #f59e0b;
+  }
+  .favorite-btn:hover {
+    background: #d97706;
+  }
+
+  .delete-btn {
+    background: #ef4444;
+  }
+  .delete-btn:hover {
+    background: #dc2626;
+  }
+
+  .placeholder-text {
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  footer {
+    margin-top: 50px;
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    font-size: 14px;
+  }
+ 
+.bookmark-card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+#categoryChart{
+    margin-top:20px;
+    background:var(--bg-main);
+    border-radius:10px;
+    padding:10px;
+}
+#sortBookmarks{
+    width:100%;
+    margin-bottom:20px;
+}
+.actions button{
+    min-width:40px;
+}
+#sortBookmarks{
+    width:100%;
+    margin-bottom:20px;
+}
+#favoriteList a{
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+#favoriteList a:hover{
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Layout Header / Navigation -->
+  <nav class="navbar">
+    <h2>
+🔖 BookmarkIt
+<span     style="font-size:12px;color:var(--text-muted)">
+Smart Manager
+</span>
+</h2>
+    <ul>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#favorites">Favorites</a></li>
+      <li><a href="#stats">Statistics</a></li>
+      <li><a href="#about">About</a></li>
+      
+      <li>
+        <button type="button" class="theme-btn" 
+onclick="toggleTheme()">🌓Theme</button> </li>
+    </ul>
+  </nav>
+
+  <h1 class="main-title">Smart Bookmark Manager</h1>
+
+  <!-- Backup & Restore Control Panel -->
+  <div class="backup-toolbar">
+    <label for="importFile">Import Backup:</label>
+    <div class="file-input-wrapper">
+      <input type="file" id="importFile" onchange="importBookmarks(event)" style="padding: 5px; min-width: 100%;">
+    </div>
+    <button type="button" class="export-btn" onclick="exportBookmarks()">📤 Export JSON</button>
+  </div>
+
+  <!-- Bookmark Entry Creation Form -->
+  <form id="bookmarkForm">
+    <input type="text" id="siteName" placeholder="Website Name" required>
+    <input type="url" id="siteURL" placeholder="https://example.com" required>
+    
+    <select id="category">
+      <option>Study</option>
+      <option>Social</option>
+      <option>Entertainment</option>
+      <option>Shopping</option>
+      <option>Other</option>
+    </select>
+    <button type="submit">Add Bookmark</button>
+  </form>
+  <!-- Interactive Live Filter Engine Input -->
+  <input type="text" id="searchBox" placeholder="Search saved bookmarks by website name...">
+  
+  <select id="sortBookmarks" onchange="displayBookmarks()">
+    <option value="default">Sort By</option>
+    <option value="az">A-Z</option>
+    <option value="za">Z-A</option>
+    <option value="visit">Most Visited</option>
+</select>
+
+  <!-- Dashboard Overview Panels -->
+  <section id="dashboard">
+    <h2>Dashboard</h2>
+    <div class="cards">
+      <div class="card">
+        <h3 id="totalBookmarks">0</h3>
+        <p>Total Bookmarks</p>
+      </div>
+      <div class="card">
+        <h3 id="favoriteCount">0</h3>
+        <p>Favorites Saved</p>
+      </div>
+      <div class="card">
+        <h3 id="categoryCount">0</h3>
+        <p>Categories Active</p>
+      </div>
+    </div>
+    <div class="card">
+   <h3 id="todayAdded">0</h3>
+   <p>Added Today</p>
+  </div>
+  </section>
+
+  <!-- Dynamic Content Feed Lists -->
+  <section>
+    <h2>Recent Bookmarks (Last 5)</h2>
+    <ul id="recentBookmarks"></ul>
+  </section>
+
+  <section>
+    <h2>All Bookmarks Collection</h2>
+    <ul id="bookmarkList"></ul>
+  </section>
+
+  <section id="categories">
+    <h2>Available Categories Overview</h2>
+    <div class="cards">
+      <div class="card">📚 Study</div>
+      <div class="card">🌐 Social</div>
+      <div class="card">🎬 Entertainment</div>
+      <div class="card">🛒 Shopping</div>
+      <div class="card">⚙️ Other</div>
+    </div>
+  </section>
+
+  <section id="favorites">
+    <h2>Your Favorite Links</h2>
+    <ul id="favoriteList"></ul>
+  </section>
+
+  <section id="stats">
+  <h2>System Statistics</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3 id="statTotal">0</h3>
+      <p>Grand Total</p>
+    </div>
+
+    <div class="card">
+      <h3 id="statFav">0</h3>
+      <p>Starred Count</p>
+    </div>
+  </div>
+</section>
+
+  <section id="about">
+    <h2>About BookmarkIt</h2>
+    <p>BookmarkIt is a smart local browser-based bookmark manager that lets you save, track, structure, search, and backup your favorite digital resources safely without external accounts.</p>
+  </section>
+
+  <footer>
+    <p>🔖 BookmarkIt App © 2026</p>
+  </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    
+// =====================
+// 1. SAMPLE DATA (FIRST TIME ONLY)
+// =====================
+const sampleBookmarks = [
+    {
+  id: 1,
+  name: "GitHub",
+  url: "https://github.com",
+  category: "Social",
+  favorite: true,
+  visits: 0,
+  date:new Date().toLocaleDateString()
+},
+    { 
+    id: 2, 
+    name: "Stack Overflow",
+    url: "https://stackoverflow.com",              category: "Study",
+    favorite: true, 
+    visits:0,
+    date:new Date().toLocaleDateString() 
+},
+    { 
+    id: 3,
+     name: "MDN Web Docs",
+     url: "https://developer.mozilla.org",          category: "Study", 
+     favorite: false,
+     visits:0,
+    date:new Date().toLocaleDateString() 
+},
+    {
+    id: 4,
+     name: "YouTube",
+     url:"https://youtube.com",
+      category: "Entertainment", 
+      favorite: false, 
+      visits:0,
+      date:new Date().toLocaleDateString()
+},
+    {
+     id: 5, 
+     name: "Amazon",
+      url: "https://amazon.com",
+      category: "Shopping", 
+      favorite: false,
+      visits:0,
+     date:new Date().toLocaleDateString()
+  }
+];
+
+function loadInitialProjectData() {
+    if (!localStorage.getItem("bookmarks")) {
+        localStorage.setItem("bookmarks", JSON.stringify(sampleBookmarks));
+    }
+}
+loadInitialProjectData();
+
+
+// =====================
+// 2. ELEMENTS
+// =====================
+const form = document.getElementById("bookmarkForm");
+const bookmarkList = document.getElementById("bookmarkList");
+const searchBox = document.getElementById("searchBox");
+let editId = null;
+
+
+// =====================
+// 3. THEME LOAD
+// =====================
+if (localStorage.getItem("theme") === "light") {
+    document.body.classList.add("light");
+}
+
+
+// =====================
+// 4. ADD BOOKMARK
+// =====================
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const bookmark = {
+        id: Date.now(),
+        name: document.getElementById("siteName").value.trim(),
+        url: document.getElementById("siteURL").value.trim(),
+        category: document.getElementById("category").value,
+        favorite: false,
+        visits:0,
+        date: new Date().toLocaleDateString()
+    };
+
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    if(editId){
+
+   bookmarks = bookmarks.map(b => {
+      if(b.id === editId){
+         return {
+            ...b,
+            name: bookmark.name,
+            url: bookmark.url,
+            category: bookmark.category
+         };
+      }
+      return b;
+   });
+
+   editId = null;
+
+   document.querySelector("#bookmarkForm button").textContent = "Add Bookmark";
+
+}else{
+
+   bookmarks.push(bookmark);
+
+}
+
+localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+
+    form.reset();
+    displayBookmarks();
+});
+
+
+// =====================
+// 5. SEARCH
+// =====================
+searchBox.addEventListener("input", displayBookmarks);
+
+
+// =====================
+// 6. DISPLAY BOOKMARKS
+// =====================
+function displayBookmarks() {
+
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    const search = searchBox.value.toLowerCase();
+
+    bookmarkList.replaceChildren();
+
+    let filtered = bookmarks.filter(bookmark =>
+    bookmark.name.toLowerCase().includes(search)
+);
+
+const sortElement = document.getElementById("sortBookmarks");
+const sortType = sortElement ? sortElement.value : "default";
+
+if(sortType==="az"){
+    filtered.sort((a,b)=>
+        a.name.localeCompare(b.name));
+}
+
+if(sortType==="za"){
+    filtered.sort((a,b)=>
+        b.name.localeCompare(a.name));
+}
+
+if(sortType==="visit"){
+    filtered.sort((a,b)=>
+        (b.visits||0)-(a.visits||0));
+}
+
+    if (filtered.length === 0) {
+        bookmarkList.innerHTML = '<li class="placeholder-text">No bookmarks found</li>';
+    } else {
+
+        filtered.forEach(bookmark => {
+
+            const li = document.createElement("li");
+
+            li.innerHTML = `
+            <div class="bookmark-info">
+                <a href="${bookmark.url}"
+   target="_blank"
+   onclick="countVisit(${bookmark.id})">
+
+   <img src="https://www.google.com/s2/favicons?domain=${bookmark.url}">
+   ${bookmark.favorite ? "⭐ " : ""}${bookmark.name}
+</a>
+
+                <span class="category">${bookmark.category}</span>
+
+                <span class="date">
+Added: ${bookmark.date} | Visits: ${bookmark.visits || 0}
+</span>
+
+            <div class="actions">
+           <button onclick="editBookmark(${bookmark.id})">✏️</button>
+          <button class="favorite-btn" onclick="toggleFavorite(${bookmark.id})">⭐</button>
+    <button class="delete-btn" onclick="deleteBookmark(${bookmark.id})">Delete</button>
+</div>
+            `;
+
+            bookmarkList.appendChild(li);
+        });
+    }
+
+    updateDashboard();
+}
+
+function countVisit(id){
+
+ let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+ bookmarks.forEach(b=>{
+   if(b.id===id){
+      b.visits=(b.visits||0)+1;
+   }
+ });
+
+ localStorage.setItem("bookmarks",JSON.stringify(bookmarks));
+}
+function editBookmark(id){
+
+   let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+   let bookmark = bookmarks.find(b => b.id === id);
+
+   document.getElementById("siteName").value = bookmark.name;
+   document.getElementById("siteURL").value = bookmark.url;
+   document.getElementById("category").value = bookmark.category;
+
+   editId = id;
+
+   document.querySelector("#bookmarkForm button").textContent = "Update Bookmark";
+}
+   
+// =====================
+// 7. FAVORITE TOGGLE
+// =====================
+function toggleFavorite(id) {
+
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    bookmarks = bookmarks.map(bookmark => {
+        if (bookmark.id === id) {
+            bookmark.favorite = !bookmark.favorite;
+        }
+        return bookmark;
+    });
+
+    localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+
+    displayBookmarks();
+}
+
+// =====================
+// 8. DELETE BOOKMARK
+// =====================
+function deleteBookmark(id) {
+
+    if(!confirm("Delete this bookmark?")){
+        return;
+    }
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    bookmarks = bookmarks.filter(bookmark => bookmark.id !== id);
+
+    localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+
+    displayBookmarks();
+}
+
+
+// =====================
+// 9. DASHBOARD UPDATE (FIXED)
+// =====================
+function updateDashboard(){
+
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    let favorites = bookmarks.filter(b => b.favorite);
+     document.getElementById("totalBookmarks").textContent = bookmarks.length;
+    document.getElementById("favoriteCount").textContent = favorites.length;
+     document.getElementById("statTotal").textContent = bookmarks.length;
+    document.getElementById("statFav").textContent = favorites.length;
+
+    // Category count fix
+    let uniqueCategories = new Set(bookmarks.map(b => b.category));
+    document.getElementById("categoryCount").textContent = uniqueCategories.size;
+
+     const today = new Date().toLocaleDateString();
+
+const todayCount = bookmarks.filter(
+    b => b.date === today
+).length;
+
+document.getElementById("todayAdded").textContent = todayCount;
+    // Favorite list
+    const favoriteList = document.getElementById("favoriteList");
+    favoriteList.innerHTML = "";
+    favorites.forEach(b => {
+    favoriteList.innerHTML += `
+    <li>
+        <a href="${b.url}" target="_blank">${b.name}</a>
+    </li>`;
+});
+
+    // Recent list
+    const recent = document.getElementById("recentBookmarks");
+    recent.innerHTML = "";
+    bookmarks.slice(-5).reverse().forEach(b => {
+        recent.innerHTML += `<li>${b.name}</li>`;
+    });
+}
+
+
+// =====================
+// 10. EXPORT BOOKMARKS
+// =====================
+function exportBookmarks() {
+
+    const data = localStorage.getItem("bookmarks");
+    const blob = new Blob([data], { type: "application/json" });
+
+    const a = document.createElement("a");
+
+    a.href = URL.createObjectURL(blob);
+    a.download = "bookmarks.json";
+    a.click();
+}
+
+function importBookmarks(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            localStorage.setItem("bookmarks", JSON.stringify(data));
+            displayBookmarks();
+        } catch (err) {
+            alert("Invalid JSON file!");
+        }
+    };
+
+    reader.readAsText(file);
+}
+
+// =====================
+// 12. THEME TOGGLE
+// =====================
+function toggleTheme() {
+
+    document.body.classList.toggle("light");
+
+    localStorage.setItem(
+        "theme",
+        document.body.classList.contains("light") ? "light" : "dark"
+    );
+}
+
+    
+// =====================
+// 13. INIT LOAD
+// ====================
+window.onload = function(){
+    displayBookmarks();
+    updateDashboard();
+};
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookmarkIt - Smart Manager</title>
+
+<style>
+    
+  /* CSS Variables for smooth dark/light theme transitions */
+  html{
+  scroll-behavior:smooth;
+}
+  :root {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --link-color: #60a5fa;
+  }
+
+  body.light {
+    --bg-main: #f1f5f9;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+    --link-color: #2563eb;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  body {
+    background: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 30px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  /* Navigation Bar styling */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 30px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .navbar h2 {
+    font-size: 20px;
+  }
+
+  .navbar ul {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .navbar a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 14px;
+  }
+.navbar li{
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+  .navbar a:hover {
+    text-decoration: underline;
+  }
+
+  /* Component Layout Grid */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 15px 0 25px 0;
+  }
+
+  .card {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+  }
+
+  .card h3 {
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+
+  .card p {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  section {
+    margin-top: 35px;
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+  }
+
+  section h2 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+  }
+
+  h1.main-title {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  /* Form and Fields design */
+  form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  input, select {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-size: 14px;
+  }
+
+  input:focus, select:focus {
+    outline: 2px solid #3b82f6;
+  }
+
+  #searchBox {
+    width: 100%;
+    margin-bottom: 25px;
+  }
+
+  /* Toolbar component for Backup actions */
+  .backup-toolbar {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: var(--bg-card);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border-color);
+  }
+
+  .backup-toolbar label {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-muted);
+  }
+
+  .file-input-wrapper {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* Core Buttons styling */
+  button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  button:hover {
+    background: #2563eb;
+  }
+
+  .theme-btn {
+    background: #64748b;
+    padding: 8px 14px;
+  }
+  .theme-btn:hover {
+    background: #475569;
+  }
+
+  .export-btn {
+    background: #10b981;
+  }
+  .export-btn:hover {
+    background: #059669;
+  }
+
+  /* Interactive Data Lists styles */
+  ul {
+    list-style: none;
+  }
+
+  li {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    background: var(--bg-main);
+}
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  .bookmark-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bookmark-info a {
+    color: var(--link-color);
+    font-size: 16px;
+    text-decoration: none;
+    font-weight: bold;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .bookmark-info a:hover {
+    text-decoration: underline;
+  }
+    .bookmark-info img{
+    width:16px;
+    height:16px;
+}
+  .category {
+    color: #fbbf24;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .date {
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .favorite-btn {
+    background: #f59e0b;
+  }
+  .favorite-btn:hover {
+    background: #d97706;
+  }
+
+  .delete-btn {
+    background: #ef4444;
+  }
+  .delete-btn:hover {
+    background: #dc2626;
+  }
+
+  .placeholder-text {
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  footer {
+    margin-top: 50px;
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    font-size: 14px;
+  }
+ 
+.bookmark-card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+#categoryChart{
+    margin-top:20px;
+    background:var(--bg-main);
+    border-radius:10px;
+    padding:10px;
+}
+#sortBookmarks{
+    width:100%;
+    margin-bottom:20px;
+}
+.actions button{
+    min-width:40px;
+}
+#sortBookmarks{
+    width:100%;
+    margin-bottom:20px;
+}
+#favoriteList a{
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+#favoriteList a:hover{
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Layout Header / Navigation -->
+  <nav class="navbar">
+    <h2>
+🔖 BookmarkIt
+<span     style="font-size:12px;color:var(--text-muted)">
+Smart Manager
+</span>
+</h2>
+    <ul>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#favorites">Favorites</a></li>
+      <li><a href="#stats">Statistics</a></li>
+      <li><a href="#about">About</a></li>
+      
+      <li>
+        <button type="button" class="theme-btn" 
+onclick="toggleTheme()">🌓Theme</button> </li>
+    </ul>
+  </nav>
+
+  <h1 class="main-title">Smart Bookmark Manager</h1>
+
+  <!-- Backup & Restore Control Panel -->
+  <div class="backup-toolbar">
+    <label for="importFile">Import Backup:</label>
+    <div class="file-input-wrapper">
+      <input type="file" id="importFile" onchange="importBookmarks(event)" style="padding: 5px; min-width: 100%;">
+    </div>
+    <button type="button" class="export-btn" onclick="exportBookmarks()">📤 Export JSON</button>
+  </div>
+
+  <!-- Bookmark Entry Creation Form -->
+  <form id="bookmarkForm">
+    <input type="text" id="siteName" placeholder="Website Name" required>
+    <input type="url" id="siteURL" placeholder="https://example.com" required>
+    
+    <select id="category">
+      <option>Study</option>
+      <option>Social</option>
+      <option>Entertainment</option>
+      <option>Shopping</option>
+      <option>Other</option>
+    </select>
+    <button type="submit">Add Bookmark</button>
+  </form>
+  <!-- Interactive Live Filter Engine Input -->
+  <input type="text" id="searchBox" placeholder="Search saved bookmarks by website name...">
+  
+  <select id="sortBookmarks" onchange="displayBookmarks()">
+    <option value="default">Sort By</option>
+    <option value="az">A-Z</option>
+    <option value="za">Z-A</option>
+    <option value="visit">Most Visited</option>
+</select>
+
+  <!-- Dashboard Overview Panels -->
+  <section id="dashboard">
+    <h2>Dashboard</h2>
+    <div class="cards">
+      <div class="card">
+        <h3 id="totalBookmarks">0</h3>
+        <p>Total Bookmarks</p>
+      </div>
+      <div class="card">
+        <h3 id="favoriteCount">0</h3>
+        <p>Favorites Saved</p>
+      </div>
+      <div class="card">
+        <h3 id="categoryCount">0</h3>
+        <p>Categories Active</p>
+      </div>
+    </div>
+    <div class="card">
+   <h3 id="todayAdded">0</h3>
+   <p>Added Today</p>
+  </div>
+  </section>
+
+  <!-- Dynamic Content Feed Lists -->
+  <section>
+    <h2>Recent Bookmarks (Last 5)</h2>
+    <ul id="recentBookmarks"></ul>
+  </section>
+
+  <section>
+    <h2>All Bookmarks Collection</h2>
+    <ul id="bookmarkList"></ul>
+  </section>
+
+  <section id="categories">
+    <h2>Available Categories Overview</h2>
+    <div class="cards">
+      <div class="card">📚 Study</div>
+      <div class="card">🌐 Social</div>
+      <div class="card">🎬 Entertainment</div>
+      <div class="card">🛒 Shopping</div>
+      <div class="card">⚙️ Other</div>
+    </div>
+  </section>
+
+  <section id="favorites">
+    <h2>Your Favorite Links</h2>
+    <ul id="favoriteList"></ul>
+  </section>
+
+  <section id="stats">
+  <h2>System Statistics</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3 id="statTotal">0</h3>
+      <p>Grand Total</p>
+    </div>
+
+    <div class="card">
+      <h3 id="statFav">0</h3>
+      <p>Starred Count</p>
+    </div>
+  </div>
+</section>
+
+  <section id="about">
+    <h2>About BookmarkIt</h2>
+    <p>BookmarkIt is a smart local browser-based bookmark manager that lets you save, track, structure, search, and backup your favorite digital resources safely without external accounts.</p>
+  </section>
+
+  <footer>
+    <p>🔖 BookmarkIt App © 2026</p>
+  </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    
+// =====================
+// 1. SAMPLE DATA (FIRST TIME ONLY)
+// =====================
+const sampleBookmarks = [
+    {
+  id: 1,
+  name: "GitHub",
+  url: "https://github.com",
+  category: "Social",
+  favorite: true,
+  visits: 0,
+  date:new Date().toLocaleDateString()
+},
+    { 
+    id: 2, 
+    name: "Stack Overflow",
+    url: "https://stackoverflow.com",              category: "Study",
+    favorite: true, 
+    visits:0,
+    date:new Date().toLocaleDateString() 
+},
+    { 
+    id: 3,
+     name: "MDN Web Docs",
+     url: "https://developer.mozilla.org",          category: "Study", 
+     favorite: false,
+     visits:0,
+    date:new Date().toLocaleDateString() 
+},
+    {
+    id: 4,
+     name: "YouTube",
+     url:"https://youtube.com",
+      category: "Entertainment", 
+      favorite: false, 
+      visits:0,
+      date:new Date().toLocaleDateString()
+},
+    {
+     id: 5, 
+     name: "Amazon",
+      url: "https://amazon.com",
+      category: "Shopping", 
+      favorite: false,
+      visits:0,
+     date:new Date().toLocaleDateString()
+  }
+];
+
+function loadInitialProjectData() {
+    if (!localStorage.getItem("bookmarks")) {
+        localStorage.setItem("bookmarks", JSON.stringify(sampleBookmarks));
+    }
+}
+loadInitialProjectData();
+
+
+// =====================
+// 2. ELEMENTS
+// =====================
+const form = document.getElementById("bookmarkForm");
+const bookmarkList = document.getElementById("bookmarkList");
+const searchBox = document.getElementById("searchBox");
+let editId = null;
+
+
+// =====================
+// 3. THEME LOAD
+// =====================
+if (localStorage.getItem("theme") === "light") {
+    document.body.classList.add("light");
+}
+
+
+// =====================
+// 4. ADD BOOKMARK
+// =====================
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const bookmark = {
+        id: Date.now(),
+        name: document.getElementById("siteName").value.trim(),
+        url: document.getElementById("siteURL").value.trim(),
+        category: document.getElementById("category").value,
+        favorite: false,
+        visits:0,
+        date: new Date().toLocaleDateString()
+    };
+
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    if(editId){
+
+   bookmarks = bookmarks.map(b => {
+      if(b.id === editId){
+         return {
+            ...b,
+            name: bookmark.name,
+            url: bookmark.url,
+            category: bookmark.category
+         };
+      }
+      return b;
+   });
+
+   editId = null;
+
+   document.querySelector("#bookmarkForm button").textContent = "Add Bookmark";
+
+}else{
+
+   bookmarks.push(bookmark);
+
+}
+
+localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+
+    form.reset();
+    displayBookmarks();
+});
+
+
+// =====================
+// 5. SEARCH
+// =====================
+searchBox.addEventListener("input", displayBookmarks);
+
+
+// =====================
+// 6. DISPLAY BOOKMARKS
+// =====================
+function displayBookmarks() {
+
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    const search = searchBox.value.toLowerCase();
+
+    bookmarkList.replaceChildren();
+
+    let filtered = bookmarks.filter(bookmark =>
+    bookmark.name.toLowerCase().includes(search)
+);
+
+const sortElement = document.getElementById("sortBookmarks");
+const sortType = sortElement ? sortElement.value : "default";
+
+if(sortType==="az"){
+    filtered.sort((a,b)=>
+        a.name.localeCompare(b.name));
+}
+
+if(sortType==="za"){
+    filtered.sort((a,b)=>
+        b.name.localeCompare(a.name));
+}
+
+if(sortType==="visit"){
+    filtered.sort((a,b)=>
+        (b.visits||0)-(a.visits||0));
+}
+
+    if (filtered.length === 0) {
+        bookmarkList.innerHTML = '<li class="placeholder-text">No bookmarks found</li>';
+    } else {
+
+        filtered.forEach(bookmark => {
+
+            const li = document.createElement("li");
+
+            li.innerHTML = `
+            <div class="bookmark-info">
+                <a href="${bookmark.url}"
+   target="_blank"
+   onclick="countVisit(${bookmark.id})">
+
+   <img src="https://www.google.com/s2/favicons?domain=${bookmark.url}">
+   ${bookmark.favorite ? "⭐ " : ""}${bookmark.name}
+</a>
+
+                <span class="category">${bookmark.category}</span>
+
+                <span class="date">
+Added: ${bookmark.date} | Visits: ${bookmark.visits || 0}
+</span>
+
+            <div class="actions">
+           <button onclick="editBookmark(${bookmark.id})">✏️</button>
+          <button class="favorite-btn" onclick="toggleFavorite(${bookmark.id})">⭐</button>
+    <button class="delete-btn" onclick="deleteBookmark(${bookmark.id})">Delete</button>
+</div>
+            `;
+
+            bookmarkList.appendChild(li);
+        });
+    }
+
+    updateDashboard();
+}
+
+function countVisit(id){
+
+ let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+ bookmarks.forEach(b=>{
+   if(b.id===id){
+      b.visits=(b.visits||0)+1;
+   }
+ });
+
+ localStorage.setItem("bookmarks",JSON.stringify(bookmarks));
+}
+function editBookmark(id){
+
+   let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+   let bookmark = bookmarks.find(b => b.id === id);
+
+   document.getElementById("siteName").value = bookmark.name;
+   document.getElementById("siteURL").value = bookmark.url;
+   document.getElementById("category").value = bookmark.category;
+
+   editId = id;
+
+   document.querySelector("#bookmarkForm button").textContent = "Update Bookmark";
+}
+   
+// =====================
+// 7. FAVORITE TOGGLE
+// =====================
+function toggleFavorite(id) {
+
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    bookmarks = bookmarks.map(bookmark => {
+        if (bookmark.id === id) {
+            bookmark.favorite = !bookmark.favorite;
+        }
+        return bookmark;
+    });
+
+    localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+
+    displayBookmarks();
+}
+
+// =====================
+// 8. DELETE BOOKMARK
+// =====================
+function deleteBookmark(id) {
+
+    if(!confirm("Delete this bookmark?")){
+        return;
+    }
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    bookmarks = bookmarks.filter(bookmark => bookmark.id !== id);
+
+    localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+
+    displayBookmarks();
+}
+
+
+// =====================
+// 9. DASHBOARD UPDATE (FIXED)
+// =====================
+function updateDashboard(){
+
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    let favorites = bookmarks.filter(b => b.favorite);
+     document.getElementById("totalBookmarks").textContent = bookmarks.length;
+    document.getElementById("favoriteCount").textContent = favorites.length;
+     document.getElementById("statTotal").textContent = bookmarks.length;
+    document.getElementById("statFav").textContent = favorites.length;
+
+    // Category count fix
+    let uniqueCategories = new Set(bookmarks.map(b => b.category));
+    document.getElementById("categoryCount").textContent = uniqueCategories.size;
+
+     const today = new Date().toLocaleDateString();
+
+const todayCount = bookmarks.filter(
+    b => b.date === today
+).length;
+
+document.getElementById("todayAdded").textContent = todayCount;
+    // Favorite list
+    const favoriteList = document.getElementById("favoriteList");
+    favoriteList.innerHTML = "";
+    favorites.forEach(b => {
+    favoriteList.innerHTML += `
+    <li>
+        <a href="${b.url}" target="_blank">${b.name}</a>
+    </li>`;
+});
+
+    // Recent list
+    const recent = document.getElementById("recentBookmarks");
+    recent.innerHTML = "";
+    bookmarks.slice(-5).reverse().forEach(b => {
+        recent.innerHTML += `<li>${b.name}</li>`;
+    });
+}
+
+
+// =====================
+// 10. EXPORT BOOKMARKS
+// =====================
+function exportBookmarks() {
+
+    const data = localStorage.getItem("bookmarks");
+    const blob = new Blob([data], { type: "application/json" });
+
+    const a = document.createElement("a");
+
+    a.href = URL.createObjectURL(blob);
+    a.download = "bookmarks.json";
+    a.click();
+}
+
+function importBookmarks(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            localStorage.setItem("bookmarks", JSON.stringify(data));
+            displayBookmarks();
+        } catch (err) {
+            alert("Invalid JSON file!");
+        }
+    };
+
+    reader.readAsText(file);
+}
+
+// =====================
+// 12. THEME TOGGLE
+// =====================
+function toggleTheme() {
+
+    document.body.classList.toggle("light");
+
+    localStorage.setItem(
+        "theme",
+        document.body.classList.contains("light") ? "light" : "dark"
+    );
+}
+
+    
+// =====================
+// 13. INIT LOAD
+// ====================
+window.onload = function(){
+    displayBookmarks();
+    updateDashboard();
+};
+</script>
+</body>
+</html>
